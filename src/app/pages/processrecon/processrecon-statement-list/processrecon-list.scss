@@ -1,0 +1,27 @@
+.loading-shade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.6); /* Semi-transparent white */
+    z-index: 10; /* Ensures it sits on top of the table */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.d-flex { display: flex; }
+.align-items-center { align-items: center; }
+.justify-content-end { justify-content: flex-end; }
+.m-r-8 { margin-right: 8px; }
+.m-r-16 { margin-right: 16px; }
+.p-t-16 { padding-top: 16px; }
+
+/* Optional: style the page indicator */
+.f-s-14 { font-size: 14px; color: #666; }
+
+.file-link{
+    text-decoration: none;
+}

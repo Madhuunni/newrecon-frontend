@@ -1,0 +1,12 @@
+<div class="row">
+    <div class="col-1g-4">
+        <app-funding-filter-form (filterSubmit)="updateFilter($event)">
+
+        </app-funding-filter-form>
+    </div>
+    <div class="col-1g-8">
+    <app-generic-statement-list pageTitle="Premier Funding Data"
+        [filters]="filters"
+        fileType="PREMIERFUNDING"></app-generic-statement-list>
+    </div>
+</div>

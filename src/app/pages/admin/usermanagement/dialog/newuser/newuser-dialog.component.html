@@ -1,0 +1,69 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+
+<mat-dialog-content class="dialog-content">
+		<form class="m-t-30" [formGroup]="form" >
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 f-w-600 m-b-12">User Name</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<input matInput placeholder="" formControlName="username" />
+					</mat-form-field>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 f-w-600 m-b-12">Email</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<input matInput placeholder="" formControlName="email" />
+					</mat-form-field>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 f-w-600 m-b-12">Password</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<input matInput type="password" placeholder="" formControlName="password" />
+					</mat-form-field>
+				</div>
+			</div>			
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 f-w-600 m-b-12">Status</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<mat-select value="A" formControlName="status">
+						 <mat-option *ngFor="let c of statusData" [value]="c.key">
+							{{ c.value }}
+						</mat-option>
+						</mat-select>
+						<mat-error *ngIf="form.get('status')?.touched && form.get('status')?.hasError('required')">
+							Status is required
+						</mat-error>						
+					</mat-form-field>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12">
+					<mat-checkbox formControlName="admin">
+					Is Admin User
+					</mat-checkbox>
+				</div>
+			</div>
+
+		</form>
+
+
+  
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="save()">Save</button>
+</mat-dialog-actions>

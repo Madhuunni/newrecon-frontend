@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+
+<mat-dialog-content class="dialog-content">
+  <form class="m-t-30" [formGroup]="form">
+    <div class="grid grid-cols-12 gap-6">
+      <div class="col-span-12 flex items-center font-semibold">
+        <mat-label class="f-s-14 f-w-600 m-b-12">Rule Name</mat-label>
+      </div>
+      <div class="col-span-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <input matInput placeholder="" formControlName="rulename" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6">
+      <div class="col-span-12 flex items-center font-semibold">
+        <mat-label class="f-s-14 f-w-600 m-b-12">Description</mat-label>
+      </div>
+      <div class="col-span-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <textarea rows="3" matInput placeholder="" formControlName="desc"></textarea>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6">
+      <div class="col-span-12 flex items-center font-semibold">
+        <mat-label class="f-s-14 f-w-600 m-b-12">Script Type</mat-label>
+      </div>
+      <div class="col-span-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-select value="A" formControlName="scriptType">
+            <mat-option *ngFor="let c of scriptTypeData" [value]="c.key">
+              {{ c.value }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6">
+      <div class="col-span-12 flex items-center font-semibold">
+        <mat-label class="f-s-14 f-w-600 m-b-12">Script</mat-label>
+      </div>
+      <div class="col-span-12">
+        <ngx-monaco-editor
+          [options]="editorOptions"
+          (onInit)="onEditorInit($event)">
+        </ngx-monaco-editor>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="save()">Save</button>
+</mat-dialog-actions>

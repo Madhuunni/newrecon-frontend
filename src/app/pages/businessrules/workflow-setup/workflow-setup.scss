@@ -1,0 +1,136 @@
+.hint {
+    margin: 8px 0 16px; 
+    opacity: 0.8;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px dashed #ccc; 
+    border-radius: 12px;
+    padding: 12px;
+    background: #fafafa;
+}
+.card {
+display: flex;
+align-items: center; 
+justify-content: space-between;
+gap: 12px;
+padding: 12px; 
+border-radius: 12px; 
+background: white;
+border: 1px solid #e6e6e6;
+box-shadow: 0 2px 10px cgba(0, 0, 0, 0.05);
+}
+
+.card-placeholder { 
+    height: 58px; 
+    border-radius: 12px;
+    border: 2px dashed #bbb;
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.left {
+display: flex;
+align-items: center;
+gap: 12px; 
+min-width: 0;
+}
+
+.order {
+width: 34px; 
+height: 34px; 
+display: grid;
+place-items: center; 
+border-radius: 10px; 
+background: #f2f2f2; 
+font-weight: 700;
+}
+
+.handle {
+cursor: grab;
+user-select: none;
+font-size: 18px;
+padding: 6px 10px;
+border-radius: 10px;
+background: #f7f7f7;
+border: 1px solid #e5e5e5;
+}
+
+.handle:active { 
+    cursor: grabbing;
+}
+
+.meta {
+    min-width: 0;
+}
+.name{
+    font-weight: 700;
+}
+.sub {
+    font-size: 12px; 
+    opacity: 0.75; 
+    margin-top: 2px;
+}
+
+.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+.badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e7ffe7;
+    border: 1px solid #b7f2b7;
+}
+
+.badge.off {
+    background: #ffecec; 
+    border-color: #ffbcbc;
+}
+
+.btn {
+    border: 1px solid #ddd;
+    background: #fff;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #F8f8f8;
+}
+
+.btn.ghost {
+    opacity: 0.9;
+}
+
+.btn.danger {
+    border-color: #ffb3b3;
+}
+
+.btn.danger:hover {
+    background: #fff1f1;
+}
+
+.json-title {
+    margin-top: 18px;
+}
+
+.json {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    background: #0b1020;
+    color: #d7e3ff;
+    overflow: auto;
+}

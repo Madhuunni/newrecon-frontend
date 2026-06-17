@@ -1,0 +1,13 @@
+<div class="row">
+  <div class="col-lg-4">
+    <app-rule-filter-form
+      (filterSubmit)="updateFilter($event)">
+    </app-rule-filter-form>
+  </div>
+
+  <div class="col-lg-8">
+    <app-recon-rule-list
+      [filters]="filters">
+    </app-recon-rule-list>
+  </div>
+</div>

@@ -1,0 +1,75 @@
+<mat-card class="cardWithShadow">
+    <mat-card-content>
+        <div class="d-flex">
+            <div class="m-r-auto">
+                <mat-card-title></mat-card-title>
+				<mat-card-subtitle>Client</mat-card-subtitle>
+            </div>
+        </div>		
+		<form class="m-t-30" [formGroup]="clientform">
+
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 m-b-12">Client ID</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<input matInput placeholder="" formControlName="clientid"  readonly />
+					</mat-form-field>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 m-b-12">Client Name</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<input matInput placeholder="" formControlName="clientname" readonly />
+					</mat-form-field>
+				</div>
+			</div>
+
+		</form>
+		<mat-divider class="my-4"></mat-divider>
+        <div class="d-flex">
+            <div class="m-r-auto">
+                <mat-card-title>Search</mat-card-title>
+            </div>
+        </div>		
+		<form class="m-t-30" [formGroup]="searchform" (ngSubmit)="upload()">
+
+
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 f-w-600 m-b-12">User Name</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<input matInput placeholder="" formControlName="username" />
+					</mat-form-field>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 f-w-600 m-b-12">Email</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<input matInput placeholder="" formControlName="email" />
+					</mat-form-field>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-6 justify-end">
+				<div class="col-span-12">
+					<button mat-flat-button color="primary" (click)="openSearchDialog()" >
+					<mat-icon>search</mat-icon>Search</button>					
+				</div>
+			</div>
+		</form>
+		
+	</mat-card-content>
+</mat-card>
+    	
+

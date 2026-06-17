@@ -1,0 +1,36 @@
+<mat-card class="cardWithShadow">
+    <mat-card-content>
+        <div class="d-flex">
+            <div class="m-r-auto">
+                <mat-card-title>Client</mat-card-title>
+            </div>
+        </div>		
+		<form class="m-t-30" [formGroup]="form" (ngSubmit)="upload()">
+<div class="d-flex align-items-center gap-4">
+
+  <div class="d-flex align-items-center flex-grow-1">
+    <mat-label class="me-2 f-w-600" style="min-width:90px;">
+      Client ID
+    </mat-label>
+    <mat-form-field appearance="outline" class="flex-grow-1">
+      <input matInput formControlName="clientid" readonly />
+    </mat-form-field>
+  </div>
+
+  <div class="d-flex align-items-center flex-grow-1">
+    <mat-label class="me-2 f-w-600" style="min-width:110px;">
+      Client Name
+    </mat-label>
+    <mat-form-field appearance="outline" class="flex-grow-1">
+      <input matInput formControlName="clientname" readonly />
+    </mat-form-field>
+  </div>
+
+</div>
+
+		</form>
+		
+	</mat-card-content>
+</mat-card>
+    	
+

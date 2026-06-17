@@ -1,0 +1,134 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+
+<mat-dialog-content class="dialog-content">
+    @if (currentView === 'UserList'){
+        <div class="table-responsive">
+            @if (isLoading()) {
+                <div class="loading-shade">
+                    <mat-spinner diameter="50"></mat-spinner>
+                </div>
+            }
+
+            <table mat-table [dataSource]="dataSource()" [trackBy]="trackByFileId" class="w-100">
+                <ng-container matColumnDef="username">
+                    <th mat-header-cell *matHeaderCellDef class="f-w-600 f-s-14 p-l-0">
+                        User Name
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="p-l-0">
+                        {{ element.username }}    
+                    </td>
+                </ng-container>
+
+
+                <ng-container matColumnDef="usermail">
+                    <th mat-header-cell *matHeaderCellDef class="f-w-600 f-s-14">
+                        User Email
+                    </th>
+                    <td mat-cell *matCellDef="let element">
+                       {{ element.usermail }}    
+                    </td>
+                </ng-container>
+
+
+                <ng-container matColumnDef="eff_status">
+                    <th mat-header-cell *matHeaderCellDef class="f-w-600 f-s-14">
+                        Status
+                    </th>
+                    <td mat-cell *matCellDef="let element">
+                          {{ element.eff_status | status}}      
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="assign_user">
+                    <th mat-header-cell *matHeaderCellDef class="f-w-600 f-s-14">
+                    </th>
+                    <td mat-cell *matCellDef="let element">
+                        <button mat-icon-button matTooltip="Assign User" (click)="selectUser(element)" >
+                            <mat-icon>person_add</mat-icon>
+                            
+                        </button>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            </table>
+        </div>
+        <div class="d-flex align-items-center justify-content-end p-t-16 p-b-8">
+            <span class="f-s-14 m-r-16">
+                Page <b>{{ page() }}</b> of {{ totalPages() }}
+            </span>
+
+            <button mat-stroked-button color="primary" class="m-r-8" 
+                    [disabled]="page() === 1 || isLoading()" 
+                    (click)="prevPage()">
+                Previous
+            </button>
+
+            <button mat-stroked-button color="primary" 
+                    [disabled]="page() >= totalPages() || isLoading()" 
+                    (click)="nextPage()">
+                Next
+            </button>
+        </div>                        
+}
+@if (currentView === 'UserSelection'){
+
+
+		<form class="m-t-30" [formGroup]="selectionform" >
+
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 f-w-600 m-b-12">User Name</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<input matInput placeholder="" formControlName="username" readonly />
+					</mat-form-field>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 f-w-600 m-b-12">Email</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<input matInput placeholder="" formControlName="email" readonly />
+					</mat-form-field>
+				</div>
+			</div>
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 f-w-600 m-b-12">Status</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<input matInput placeholder="" formControlName="status" readonly />
+					</mat-form-field>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-12 gap-6">
+				<div class="col-span-12 flex items-center font-semibold">
+					<mat-label class="f-s-14 f-w-600 m-b-12">Role</mat-label>
+				</div>
+				<div class="col-span-12">
+					<mat-form-field appearance="outline" class="w-100">
+						<mat-select value="A" formControlName="role">
+						 <mat-option *ngFor="let c of roleData" [value]="c.key">
+							{{ c.value }}
+						</mat-option>
+						</mat-select>
+					</mat-form-field>
+				</div>
+			</div>
+            
+			<div class="grid grid-cols-12 gap-6 justify-end">
+				<div class="col-span-12">
+					<button mat-flat-button color="primary" >
+					<mat-icon>search</mat-icon>Save</button>					
+				</div>
+			</div>
+		</form>    
+}
+</mat-dialog-content>

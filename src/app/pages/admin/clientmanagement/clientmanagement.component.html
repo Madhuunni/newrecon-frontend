@@ -1,0 +1,27 @@
+@if (currentView.payload.page == 'USER_ROLE_MANAGEMENTX'){
+  <div class="row mb-3">
+    <div class="col-12">
+      <app-clientinfo-form [clientData]="currentView.payload.data"></app-clientinfo-form>
+    </div>
+  </div>
+
+}
+<div class="row">
+  @if (currentView.payload.page == 'CLIENT_MANAGEMENT'){
+    <div class="col-lg-4">
+      <app-clientmanagement-form></app-clientmanagement-form>
+    </div>
+    <div class="col-lg-8">
+      <app-clientmanagement-list></app-clientmanagement-list>
+    </div>
+  }
+  @if (currentView.payload.page == 'USER_ROLE_MANAGEMENT'){
+
+    <div class="col-lg-4">
+      <app-clientuser-search-form [clientData]="currentView.payload.data"></app-clientuser-search-form>
+    </div>
+    <div class="col-lg-8">
+      <app-clientuser-list></app-clientuser-list>
+    </div>
+  }  
+</div>
